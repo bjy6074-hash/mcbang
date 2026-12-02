@@ -120,8 +120,8 @@
   .meta h2{font-size:clamp(21px,2.3vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
   .meta .desc{margin-top:10px;color:var(--on-night);font-size:16px}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chips span{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:600;
-       background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--on-night)}
+  .chips span{display:inline-flex;align-items:center;min-height:32px;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:600;line-height:1.45;
+       background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--on-night);word-break:keep-all}
   .chips b{display:block;width:100%;margin-bottom:9px;font-size:13px;font-weight:700;color:var(--on-night-2);letter-spacing:.01em}
   .swap{animation:up .45s var(--ease) both}
   @keyframes up{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
@@ -256,15 +256,15 @@
       label:'팬미팅 · 시사회',
       sub:'아티스트와 팬을 잇는 진행',
       title:'팬미팅 · 시사회 진행 영상',
-      desc:'큐시트는 정확히 지키면서, 현장 분위기에 따라 멘트를 바꿉니다. 아티스트가 편하게 말할 수 있도록 길을 열어주는 진행입니다.',
-      tags:['CHAGEE 팬미팅','드라마 시사회','무대인사','쇼케이스'],
+      desc:'큐시트는 정확히 지키면서, 현장 분위기에 따라 멘트를 바꿉니다.<br>아티스트가 편하게 말할 수 있도록 길을 열어주는 진행입니다.',
+      tags:['tvN 드라마 시사회 [100일의 거짓말, 오싹한 연애, 태풍상사, 정년이]','JTBC 드라마 시사회 [옥씨부인전]','팬미팅 · 팬밋업 — 아이유, 설윤, 에스파 등'],
       poster:'img/chagee.webp', pos:'50% 30%',
       ci:'img/card-fan.webp', cip:'50% 40%' },
     { key:'rec',  yt:'fWs8Xzxnax0',
       label:'레크리에이션 · 팀빌딩',
       sub:'참여를 이끌어내는 진행',
       title:'레크리에이션 · 팀빌딩 진행 영상',
-      desc:'억지로 시키지 않아도 사람들이 따라오게 만듭니다. 연령대와 인원에 맞춰 게임 난이도와 속도를 그 자리에서 조절합니다.',
+      desc:'억지로 시키지 않아도 사람들이 따라오게 만듭니다.<br>연령대와 인원에 맞춰 게임 난이도와 속도를 그 자리에서 조절합니다.',
       tags:['뇌지컬 100','사내 워크숍','체육대회','단합대회'],
       poster:'img/nae.webp', pos:'34% 52%',
       ci:'img/card-rec.webp', cip:'50% 40%' },
@@ -272,7 +272,7 @@
       label:'공식행사',
       sub:'격식을 갖춘 진행',
       title:'공식행사 진행 영상',
-      desc:'내빈 소개와 식순을 정확하게 챙깁니다. 격식은 지키되 분위기가 가라앉지 않도록 완급을 조절합니다.',
+      desc:'행사의 품격을 높입니다.<br>격식은 지키되 분위기가 가라앉지 않도록 완급을 조절합니다.',
       tags:['기념식 · 시상식','기업 컨퍼런스','런칭 세리머니','개회식'],
       poster:'img/ck.webp', pos:'50% 42%',
       ci:'img/card-off.webp', cip:'50% 40%' }
