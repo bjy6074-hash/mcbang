@@ -139,7 +139,15 @@
 
   /* ── 아티스트 ── */
   .stars{margin-top:38px;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;list-style:none}
-  .stars li{font-weight:700;letter-spacing:-.045em;line-height:1.16}
+  .stars li{font-weight:700;letter-spacing:-.045em;line-height:1.16;position:relative;cursor:default;
+            transition:color .25s var(--ease),transform .25s var(--ease),opacity .3s var(--ease),text-shadow .25s var(--ease)}
+  .stars li::after{content:"";position:absolute;left:0;right:0;bottom:-.1em;height:.06em;min-height:2px;background:var(--gold);
+            transform:scaleX(0);transform-origin:left center;transition:transform .4s var(--ease)}
+  @media (hover:hover){
+    .stars:hover li{opacity:.45}
+    .stars li:hover{opacity:1;color:var(--gold);transform:translateY(-3px);text-shadow:0 6px 18px rgba(210,174,76,.35)}
+    .stars li:hover::after{transform:scaleX(1)}
+  }
   .stars .xl{font-size:clamp(30px,3.9vw,54px);color:#fff;font-weight:800}
   .stars .l{font-size:clamp(20px,2.5vw,34px);color:var(--on-night)}
   .stars .m{font-size:clamp(17px,1.8vw,23px);color:var(--on-night-2)}
@@ -250,6 +258,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .stars li:hover{transform:none}
   }
   /* ───────── 관리자 모드 화면 ───────── */
   body.adm{padding-top:58px}
