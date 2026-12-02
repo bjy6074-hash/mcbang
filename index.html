@@ -232,6 +232,15 @@
   .film-play:hover i{transform:scale(1.08);background:var(--gold-hi)}
   .film .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 
+  /* 첫 화면 주요 버튼 강조 */
+  .hero .cta .btn{transition:background .2s,color .2s,border-color .2s,box-shadow .35s var(--ease),transform .25s var(--ease)}
+  .hero .cta .btn-gold{height:58px;padding:0 30px;font-size:16.5px;box-shadow:0 10px 30px rgba(210,174,76,.26)}
+  .hero .cta .btn-gold svg{width:15px;height:15px;margin-right:-1px}
+  .hero .cta .btn-gold:hover{box-shadow:0 15px 36px rgba(210,174,76,.36);transform:translateY(-2px)}
+  .hero .cta .btn-line{font-weight:500;color:var(--on-night);border-color:rgba(255,255,255,.2)}
+  .hero .cta .btn-line:hover{color:#fff;border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.05)}
+  .cta-note{margin-top:14px;font-size:13.5px;color:var(--on-night-2);letter-spacing:-.01em}
+
   [data-hide]{display:none!important}
 
   @media (max-width:1024px){
@@ -333,9 +342,10 @@
       <h1 class="hero-name"><span class="hero-mc">MC</span>방주영</h1>
       <p class="hero-tag">깔끔한 목소리와 재치있는 진행</p>
       <div class="cta">
-        <a class="btn btn-gold" href="profile.html">프로필, 행사 영상 보기</a>
+        <a class="btn btn-gold" href="profile.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>프로필, 행사 영상 보기</a>
         <a class="btn btn-line" href="tel:01072286074"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>010-7228-6074</a>
       </div>
+      <p class="cta-note">1분이면 진행 스타일을 확인하실 수 있습니다</p>
       <p class="hero-meta">팬미팅, 드라마 시사회, 기업행사, 공식행사 전문 MC</p>
     </div>
     <div class="hero-photo">
