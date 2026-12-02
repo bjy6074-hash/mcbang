@@ -213,6 +213,17 @@
   .lb svg{width:20px;height:20px}
   .lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%;margin-top:-24px}.lb .n{right:20px;top:50%;margin-top:-24px}
 
+  /* ── 프로필 영상 ── */
+  .film .wrap{text-align:center}
+  .film .lede{margin:15px auto 0}
+  .film-box{position:relative;margin:38px auto 0;max-width:980px;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 64px rgba(0,0,0,.45)}
+  .film-box iframe,.film-box>img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .film-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(14,22,48,.12),rgba(14,22,48,.5))}
+  .film-play i{width:80px;height:80px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;transition:transform .25s var(--ease),background .2s}
+  .film-play svg{width:28px;height:28px;margin-left:3px}
+  .film-play:hover i{transform:scale(1.08);background:var(--gold-hi)}
+  .film .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
   [data-hide]{display:none!important}
 
   @media (max-width:1024px){
@@ -297,6 +308,7 @@
 <header class="nav" id="nav">
   <div class="wrap">
     <nav class="menu" aria-label="주요 메뉴">
+      <a class="tl" href="#film">프로필 영상</a>
       <a class="tl" href="#premiere">사회자 소개</a>
       <a class="tl" href="#stage">현장 스케치</a>
       <a class="tl" href="#artists">함께한 분들</a>
@@ -323,6 +335,21 @@
       <img class="slide" data-item src="img/pool.webp" alt="호텔 수영장 야간 행사 무대에서 관객과 함께하는 MC 방주영" style="object-position:4% 62%" fetchpriority="low">
       <img class="slide" data-item src="img/nae.webp" alt="팀빌딩 게임 뇌지컬 100을 진행하며 참가자와 하이파이브하는 MC 방주영" style="object-position:30% 55%;transform:scale(1.28);transform-origin:41% 52%" fetchpriority="low">
       <img class="slide" data-item src="img/cast.webp" alt="광화문광장 CASTPARK 메인무대에서 진행하는 MC 방주영" style="object-position:50% 58%;transform:scale(1.55);transform-origin:50% 61%" fetchpriority="low">
+    </div>
+  </section>
+
+  <section class="sec dark film" id="film" data-name="프로필 영상">
+    <div class="wrap">
+      <h2>영상으로 먼저 만나보세요</h2>
+      <p class="lede">현장에서의 목소리와 진행 톤을 영상으로 바로 확인하실 수 있습니다.</p>
+      <div class="film-box" id="filmBox">
+        <img src="img/cast.webp" alt="MC 방주영 프로필 영상 미리보기" loading="lazy" style="object-position:50% 45%">
+        <button class="film-play" id="filmPlay" type="button" aria-label="MC 방주영 프로필 영상 재생"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></button>
+      </div>
+      <div class="cta">
+        <a class="btn btn-gold" href="#contact">섭외 문의하기</a>
+        <a class="btn btn-line" href="https://youtu.be/QvfJQmk87JI" target="_blank" rel="noopener">유튜브에서 보기</a>
+      </div>
     </div>
   </section>
 
@@ -552,6 +579,14 @@
     const tabs=$$('#site .tab'),cur=tabs.findIndex(b=>b.classList.contains('on'));
     if(e.key==='ArrowRight'){showTab((cur+1)%tabs.length);tabs[(cur+1)%tabs.length].focus()}
     if(e.key==='ArrowLeft'){showTab((cur-1+tabs.length)%tabs.length);tabs[(cur-1+tabs.length)%tabs.length].focus()}
+  });
+
+  /* 프로필 영상: 누를 때 유튜브 불러오기 (첫 로딩을 가볍게) */
+  const filmPlay=$('#filmPlay');
+  if(filmPlay) filmPlay.addEventListener('click',()=>{
+    if(document.body.classList.contains('adm')) return;
+    const box=$('#filmBox'); if(!box) return;
+    box.innerHTML='<iframe src="https://www.youtube.com/embed/QvfJQmk87JI?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="MC 방주영 프로필 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
   });
 
   /* 섭외 문의 양식: data-endpoint 에 Formspree 주소가 있으면 바로 전송, 없으면 메일 앱으로 */
