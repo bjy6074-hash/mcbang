@@ -107,6 +107,25 @@
   .ch{font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--muted)}
   .drama h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1.2}
   .cast{color:var(--muted);font-size:15.5px;text-align:right}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .tab{padding:11px 23px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--muted);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+  .tab:hover{border-color:var(--gold);color:var(--ink)}
+  .tab.on{background:var(--night);border-color:var(--night);color:#fff}
+  .panel{display:none}
+  .panel.on{display:block;animation:fadeIn .45s var(--ease) both}
+  .drama[data-ph]{cursor:pointer}
+  .drama[data-ph] h3{transition:color .2s var(--ease)}
+  .drama[data-ph]:hover h3{color:var(--gold-deep)}
+  .drama[data-ph] h3::after{content:"";display:inline-block;width:7px;height:7px;margin-left:11px;border-radius:50%;background:var(--gold);vertical-align:middle}
+  .drama.on h3{color:var(--gold-deep)}
+  .pm-photos.solo{grid-template-columns:1fr}
+  .pm-photos.solo figure[data-def]{display:none}
+  .pm-solo{position:relative;aspect-ratio:4/3!important}
+  .pm-photos.in .pm-solo{animation:phIn .55s var(--ease) both}
+  @keyframes phIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+  .pm-solo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 15px;color:#fff;font-weight:600;font-size:15px;letter-spacing:-.015em;background:linear-gradient(transparent,rgba(8,12,30,.78))}
+  .pm-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(8,12,30,.55);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+  .pm-x:hover{background:rgba(8,12,30,.88)}
 
   /* ── 현장 ── */
   .g-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -311,20 +330,45 @@
   <section class="sec light" id="premiere" data-name="사회자 소개">
     <div class="wrap pm">
       <div>
-        <h2>드라마 시사회</h2>
-        <p class="lede">tvN과 JTBC 작품의 주연 배우들과 같은 무대에 섰습니다.</p>
-        <div class="pm-photos">
-          <figure><img src="img/ok.webp" alt="JTBC 드라마 옥씨부인전 시사회에서 배우와 함께 진행하는 MC 방주영" loading="lazy" style="object-position:62% 40%"></figure>
-          <figure><img src="img/tvn.webp" alt="tvN 드라마 시사회 무대에서 배우들 옆에 선 MC 방주영" loading="lazy" style="object-position:42% 84%"></figure>
+        <h2>이런 무대에 섰습니다</h2>
+        <p class="lede">금색 점이 있는 행사 이름을 누르면 현장 사진을 볼 수 있습니다.</p>
+        <div class="pm-photos" id="pmPhotos">
+          <figure data-def><img src="img/ok.webp" alt="JTBC 드라마 옥씨부인전 시사회에서 배우와 함께 진행하는 MC 방주영" loading="lazy" style="object-position:62% 40%"></figure>
+          <figure data-def><img src="img/tvn.webp" alt="tvN 드라마 시사회 무대에서 배우들 옆에 선 MC 방주영" loading="lazy" style="object-position:42% 84%"></figure>
+          <figure class="pm-solo" hidden><img src="" alt=""><figcaption></figcaption><button class="pm-x" type="button" aria-label="사진 닫기">×</button></figure>
         </div>
       </div>
-      <ul class="dramas">
-        <li class="drama" data-item><span class="ch">tvN</span><h3>100일의 거짓말</h3><span class="cast">김유정, 박진영, 진선규</span></li>
-        <li class="drama" data-item><span class="ch">tvN</span><h3>오싹한 연애</h3><span class="cast">박은빈, 양세종, 옹성우</span></li>
-        <li class="drama" data-item><span class="ch">JTBC</span><h3>옥씨부인전</h3><span class="cast">임지연, 추영우</span></li>
-        <li class="drama" data-item><span class="ch">tvN</span><h3>태풍상사</h3><span class="cast">이준호, 김민하, 김민석</span></li>
-        <li class="drama" data-item><span class="ch">tvN</span><h3>정년이</h3><span class="cast">김태리, 신예은, 라미란</span></li>
-      </ul>
+      <div>
+        <div class="tabs" role="tablist" aria-label="행사 종류">
+          <button class="tab on" type="button" role="tab" aria-selected="true">시사회</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">팬미팅</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">기업행사</button>
+        </div>
+
+        <ul class="dramas panel on" data-ph1="img/ok.webp" data-pos1="62% 40%" data-alt1="JTBC 드라마 옥씨부인전 시사회에서 배우와 함께 진행하는 MC 방주영" data-ph2="img/tvn.webp" data-pos2="42% 84%" data-alt2="tvN 드라마 시사회 무대에서 배우들 옆에 선 MC 방주영">
+          <li class="drama" data-item><span class="ch">tvN</span><h3>100일의 거짓말</h3><span class="cast">김유정, 박진영, 진선규</span></li>
+          <li class="drama" data-item><span class="ch">tvN</span><h3>오싹한 연애</h3><span class="cast">박은빈, 양세종, 옹성우</span></li>
+          <li class="drama" data-item data-ph="img/ok.webp" data-pos="62% 40%" data-cap="JTBC 옥씨부인전 시사회" data-alt="JTBC 드라마 옥씨부인전 시사회에서 배우와 함께 진행하는 MC 방주영"><span class="ch">JTBC</span><h3>옥씨부인전</h3><span class="cast">임지연, 추영우</span></li>
+          <li class="drama" data-item><span class="ch">tvN</span><h3>태풍상사</h3><span class="cast">이준호, 김민하, 김민석</span></li>
+          <li class="drama" data-item><span class="ch">tvN</span><h3>정년이</h3><span class="cast">김태리, 신예은, 라미란</span></li>
+        </ul>
+
+        <ul class="dramas panel" data-ph1="img/iu.webp" data-alt1="푸라닭 10주년 페스타 아이유 팬사인회 무대" data-ph2="img/aespa.webp" data-alt2="롯데면세점 인천공항점 에스파 팬밋업을 진행하는 MC 방주영">
+          <li class="drama" data-item data-ph="img/iu.webp" data-cap="아이유 팬사인회, 푸라닭 10주년 페스타" data-alt="푸라닭 10주년 페스타 아이유 팬사인회 무대"><span class="ch">팬사인회</span><h3>아이유</h3><span class="cast">푸라닭 10주년 페스타</span></li>
+          <li class="drama" data-item data-ph="img/aespa.webp" data-cap="에스파 팬밋업, 롯데면세점" data-alt="롯데면세점 인천공항점 에스파 팬밋업을 진행하는 MC 방주영"><span class="ch">팬밋업</span><h3>에스파</h3><span class="cast">롯데면세점</span></li>
+          <li class="drama" data-item><span class="ch">팬밋업</span><h3>NMIXX 설윤</h3><span class="cast"></span></li>
+          <li class="drama" data-item><span class="ch">팬밋업</span><h3>장기하 카더가든 설운도 유병재</h3><span class="cast"></span></li>
+          <li class="drama" data-item><span class="ch">팬미팅</span><h3>배우 이준영</h3><span class="cast"></span></li>
+        </ul>
+
+        <ul class="dramas panel" data-ph1="img/nae.webp" data-pos1="50% 40%" data-alt1="팀빌딩 게임 뇌지컬 100을 진행하는 현장" data-ph2="img/conf.webp" data-pos2="62% 40%" data-alt2="기업 컨퍼런스 연단에 선 MC 방주영">
+          <li class="drama" data-item><span class="ch">팀빌딩</span><h3>삼성전자</h3><span class="cast"></span></li>
+          <li class="drama" data-item><span class="ch">팀빌딩</span><h3>신세계</h3><span class="cast"></span></li>
+          <li class="drama" data-item><span class="ch">팀빌딩</span><h3>크래프톤</h3><span class="cast"></span></li>
+          <li class="drama" data-item><span class="ch">워크숍</span><h3>LG CNS</h3><span class="cast"></span></li>
+          <li class="drama" data-item><span class="ch">워크숍</span><h3>네이버 파이낸셜</h3><span class="cast"></span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -540,6 +584,44 @@
 </script>
 
 <script>
+/* ───────── 시사회/팬미팅/기업행사 사진 전환 ───────── */
+(function(){
+  const pm=document.getElementById('pmPhotos'); if(!pm) return;
+  const defs=[...pm.querySelectorAll('figure[data-def]')];
+  const solo=pm.querySelector('.pm-solo');
+  const sImg=solo.querySelector('img'), sCap=solo.querySelector('figcaption');
+  const sec=document.getElementById('premiere');
+  function closeSolo(){
+    pm.classList.remove('solo','in'); solo.hidden=true; sImg.removeAttribute('src');
+    sec.querySelectorAll('.drama.on').forEach(n=>n.classList.remove('on'));
+  }
+  function syncDefault(){
+    const p=sec.querySelector('.panel.on'); if(!p) return;
+    closeSolo();
+    defs.forEach((f,k)=>{
+      const n=k+1, im=f.querySelector('img'), src=p.dataset['ph'+n];
+      f.hidden=!src; if(!src) return;
+      im.src=src; im.alt=p.dataset['alt'+n]||''; im.style.objectPosition=p.dataset['pos'+n]||'';
+    });
+  }
+  document.addEventListener('click',e=>{
+    if(document.body.classList.contains('adm')||!e.target.closest) return;
+    if(e.target.closest('#premiere .pm-x')){ closeSolo(); return }
+    const li=e.target.closest('#premiere .drama[data-ph]'); if(!li) return;
+    if(li.classList.contains('on')){ closeSolo(); return }
+    sec.querySelectorAll('.drama.on').forEach(n=>n.classList.remove('on'));
+    li.classList.add('on');
+    sImg.src=li.dataset.ph; sImg.alt=li.dataset.alt||'';
+    sImg.style.objectPosition=li.dataset.pos||'';
+    sCap.textContent=li.dataset.cap||'';
+    solo.hidden=false; pm.classList.remove('in'); void pm.offsetWidth;
+    pm.classList.add('solo','in');
+  });
+  const mo=new MutationObserver(syncDefault);
+  sec.querySelectorAll('.panel').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
+  syncDefault();
+})();
+
 /* ───────── 관리자 모드 ─────────
    · 맨 아래 '관리자' 버튼 또는 주소 끝에 #admin 을 붙여 열기
    · 비밀번호는 <head>의 admin-pin 값 (관리자 모드 > 비밀번호에서 변경)
