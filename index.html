@@ -502,8 +502,15 @@
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   let userMoved=false; ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{once:true,passive:true}));
   const toTop=()=>{ if(!userMoved) scrollTo(0,0) };
-  if(location.hash && location.hash!=='#admin'){ history.replaceState(null,'',location.pathname+location.search) }
-  if(location.hash!=='#admin'){ toTop(); addEventListener('DOMContentLoaded',toTop); addEventListener('load',()=>{toTop(); setTimeout(toTop,50)}) }
+  /* 다른 페이지에서 #위치를 달고 들어오면 그 자리로 보내 준다 (예: 영상 페이지의 '섭외 문의하기') */
+  const inHash=location.hash, wantId=(inHash && inHash!=='#admin') ? inHash.slice(1) : '';
+  const goHash=()=>{ const el=wantId && document.getElementById(wantId); if(el){ el.scrollIntoView({behavior:'auto',block:'start'}); return true } return false };
+  if(inHash && inHash!=='#admin' && !wantId){ history.replaceState(null,'',location.pathname+location.search) }
+  if(inHash!=='#admin' && !wantId){ toTop(); addEventListener('DOMContentLoaded',toTop); addEventListener('load',()=>{toTop(); setTimeout(toTop,50)}) }
+  if(wantId){
+    const settle=()=>{ if(goHash()) history.replaceState(null,'',location.pathname+location.search) };
+    addEventListener('DOMContentLoaded',settle); addEventListener('load',()=>{ goHash(); setTimeout(settle,60) });
+  }
   /* 메뉴를 눌러도 주소에 #위치가 붙지 않게 */
   document.addEventListener('click',e=>{
     if(document.body.classList.contains('adm')) return;
