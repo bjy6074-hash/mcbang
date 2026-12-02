@@ -68,14 +68,14 @@
   .card::before{content:"";position:absolute;inset:0;z-index:-1;
         background:linear-gradient(176deg,rgba(10,16,39,.18) 12%,rgba(10,16,39,.72) 58%,rgba(10,16,39,.95) 100%);
         transition:opacity .4s var(--ease)}
-  .card-in{position:absolute;inset:auto 0 0 0;padding:clamp(16px,1.7vw,24px)}
+  .card-in{display:block;position:absolute;inset:auto 0 0 0;padding:clamp(16px,1.7vw,24px)}
   .card .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-bottom:10px;
         border:1px solid rgba(255,255,255,.4);font-size:12.5px;font-weight:700;color:#fff;transition:all .3s var(--ease)}
   .card h3{font-size:clamp(18px,1.75vw,23px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
   .card p{margin-top:5px;font-size:14px;line-height:1.5;color:var(--on-night)}
   .card .go{margin-top:13px;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--gold)}
   .card .go svg{width:14px;height:14px;transition:transform .3s var(--ease)}
-  .badge{position:absolute;top:14px;right:14px;display:none;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;
+  .badge{display:none;align-items:center;gap:6px;margin-top:13px;height:30px;padding:0 13px;border-radius:999px;white-space:nowrap;
         background:var(--gold);color:var(--night);font-size:12.5px;font-weight:800;letter-spacing:-.01em}
   .badge svg{width:13px;height:13px}
 
@@ -161,7 +161,7 @@
     .meta,.grid{grid-template-columns:1fr}
     .cards{grid-template-columns:1fr;gap:10px}
     .card{aspect-ratio:auto;min-height:132px}
-    .card-in{position:relative;padding:clamp(18px,5vw,24px);padding-right:min(46%,300px)}
+    .card-in{position:relative;padding:clamp(20px,5.6vw,26px) min(40%,280px) clamp(20px,5.6vw,26px) clamp(28px,8vw,38px)}
     .card img{inset:0 0 0 auto;width:min(52%,330px);object-position:var(--pm,var(--p,50% 35%));filter:saturate(1) brightness(.92);transform:none;
        -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 26%,rgba(0,0,0,.72) 56%,#000 86%);
                mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 26%,rgba(0,0,0,.72) 56%,#000 86%)}
@@ -169,8 +169,6 @@
     .card .no{display:none}
     .card p{max-width:none}
     .card .go{margin-top:11px}
-    .badge{top:auto;bottom:clamp(14px,4.4vw,20px);right:auto;left:clamp(18px,5vw,24px)}
-    .card.on .card-in{padding-bottom:52px}
   }
   @media (max-width:480px){
     .btn:not(.btn-sm){width:100%}
@@ -258,7 +256,7 @@
   var FILMS=[
     { key:'fan',  yt:'',
       label:'팬미팅 · 시사회',
-      sub:'아티스트와 팬 사이를 잇는 진행',
+      sub:'아티스트와 팬을 잇는 진행',
       title:'팬미팅 · 시사회 진행 영상',
       desc:'큐시트는 정확히 지키면서, 현장 분위기에 따라 멘트를 바꿉니다. 아티스트가 편하게 말할 수 있도록 길을 열어주는 진행입니다.',
       tags:['CHAGEE 팬미팅','드라마 시사회','무대인사','쇼케이스'],
@@ -269,7 +267,8 @@
       title:'레크리에이션 · 팀빌딩 진행 영상',
       desc:'억지로 시키지 않아도 사람들이 따라오게 만듭니다. 연령대와 인원에 맞춰 게임 난이도와 속도를 그 자리에서 조절합니다.',
       tags:['뇌지컬 100','사내 워크숍','체육대회','단합대회'],
-      poster:'img/nae.webp', pos:'34% 52%', posM:'74% 44%' },
+      poster:'img/nae.webp', pos:'34% 52%',
+      ci:'img/quiz-card.webp', cip:'50% 42%', cim:'50% 46%' },
     { key:'off',  yt:'',
       label:'공식행사',
       sub:'격식을 갖춘 진행',
@@ -295,12 +294,12 @@
     b.setAttribute('aria-pressed','false');
     b.innerHTML=
       '<img src="'+(f.ci||f.poster)+'" alt="" style="--p:'+(f.cip||f.pos)+';--pm:'+(f.cim||f.cip||f.posM||f.pos)+'" loading="lazy">'+
-      '<span class="badge">'+ICON_EYE+'보는 중</span>'+
       '<span class="card-in">'+
         '<span class="no">'+(i+1)+'</span>'+
         '<h3>'+f.label+'</h3>'+
         '<p>'+f.sub+'</p>'+
         '<span class="go">영상 보기'+ICON_ARROW+'</span>'+
+        '<span class="badge">'+ICON_EYE+'보는 중</span>'+
       '</span>';
     b.addEventListener('click',function(){ pick(i,true) });
     cards.appendChild(b);
