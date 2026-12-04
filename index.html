@@ -320,6 +320,42 @@
   #adm-layout .ab{height:32px;padding:0 10px}
   #adm-layout .opt{margin-top:14px;padding-top:12px;border-top:2px solid #eef0f5;display:grid;gap:8px}
 </style>
+<!-- 방문 분석: 구글 애널리틱스(방문자·유입 경로·체류 시간) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MFJ4ZH7KK8"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','G-MFJ4ZH7KK8');
+</script>
+<!-- 방문 분석: 마이크로소프트 클래리티(클릭 지도·방문 다시 보기) -->
+<script>
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window,document,"clarity","script","znsw6ca00n");
+</script>
+<!-- 방문 분석: 문의·영상 버튼 클릭을 종류별로 따로 집계 (관리자 모드에서는 집계 안 함) -->
+<script>
+  document.addEventListener('click',function(e){
+    if(document.body.classList.contains('adm')) return;
+    var el=e.target.closest&&e.target.closest('a,button'); if(!el) return;
+    var h=el.getAttribute('href')||'', kind='';
+    if(h.indexOf('tel:')===0) kind='전화';
+    else if(h.indexOf('mailto:')===0) kind='메일';
+    else if(h.indexOf('open.kakao.com')>-1) kind='카카오톡';
+    else if(h.indexOf('naver.me')>-1) kind='문의폼';
+    else if(h.indexOf('instagram.com')>-1) kind='인스타그램';
+    else if(h.indexOf('blog.naver.com')>-1) kind='블로그';
+    else if(h.indexOf('profile.html')>-1) kind='프로필페이지';
+    else if(el.id==='filmPlay'||el.classList.contains('play')) kind='영상재생';
+    if(!kind) return;
+    var page=location.pathname.indexOf('profile')>-1?'프로필':'메인';
+    gtag('event','button_click',{button_type:kind,page_name:page});
+    if(window.clarity) clarity('event',kind);
+  },true);
+</script>
 </head>
 <body>
 <div id="site">
