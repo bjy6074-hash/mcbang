@@ -318,10 +318,17 @@
   #adm-layout .li span{flex:1;font-weight:700}
   #adm-layout .li span.off{color:#b0b5c5;text-decoration:line-through}
   #adm-layout .ab{height:32px;padding:0 10px}
+  #adm-stats-box{position:fixed;inset:70px 12px 12px;z-index:110;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:12px 14px;display:flex;flex-direction:column;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:14px;color:#1b1f2e}
+  #adm-stats-box .hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  #adm-stats-box .hd b{font-size:16px;margin-right:6px}
+  #adm-stats-box .hd .sp{flex:1}
+  #adm-stats-box a.ab{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+  #adm-stats-box .tip{color:#7b8199;font-size:12.5px;margin:6px 0 8px}
+  #adm-stats-box iframe{flex:1;width:100%;border:1px solid #e3e6ee;border-radius:10px}
   #adm-layout .opt{margin-top:14px;padding-top:12px;border-top:2px solid #eef0f5;display:grid;gap:8px}
 </style>
 <!-- 방문 분석: 구글 애널리틱스(방문자·유입 경로·체류 시간) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MFJ4ZH7KK8"></script>
+<script async data-ga-main src="https://www.googletagmanager.com/gtag/js?id=G-MFJ4ZH7KK8"></script>
 <script>
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
@@ -779,6 +786,7 @@
       <button class="ab" id="adm-redo" title="다시하기">↷ 다시</button>
       <button class="ab" id="adm-lay">▦ 레이아웃</button>
       <button class="ab" id="adm-pin">비밀번호</button>
+      <button class="ab" id="adm-stats">📊 방문 통계</button>
       <span class="sp"></span><span class="st" id="adm-st">글자나 사진을 눌러 고치세요</span>
       <button class="ab red" id="adm-reset">원본으로</button>
       <button class="ab pri" id="adm-dl">⬇ 사이트 내려받기</button>
@@ -786,7 +794,7 @@
     document.body.appendChild(bar);
     file=h('input',{type:'file',accept:'image/*',style:'display:none'}); document.body.appendChild(file);
     $('#adm-undo').onclick=undo; $('#adm-redo').onclick=redo;
-    $('#adm-lay').onclick=toggleLayout; $('#adm-dl').onclick=download; $('#adm-exit').onclick=exit; $('#adm-pin').onclick=changePin;
+    $('#adm-lay').onclick=toggleLayout; $('#adm-dl').onclick=download; $('#adm-exit').onclick=exit; $('#adm-pin').onclick=changePin; $('#adm-stats').onclick=openStats;
     $('#adm-reset').onclick=()=>toast('임시저장을 지우고 처음 파일 상태로 돌아갈까요?',[['돌아가기',()=>{localStorage.removeItem(KEY);sessionStorage.setItem('mcbjy-reopen','1');location.reload()}],['취소',()=>{}]]);
     syncBtns();
     const d=localStorage.getItem(KEY);
@@ -794,8 +802,23 @@
   }
   function exit(){
     deselect(); A.on=false; document.body.classList.remove('adm');
-    [bar,panel,layoutEl,toastEl,file].forEach(n=>n&&n.remove()); bar=panel=layoutEl=null;
+    [bar,panel,layoutEl,toastEl,file,statsEl].forEach(n=>n&&n.remove()); bar=panel=layoutEl=statsEl=null;
     sessionStorage.removeItem('mcbjy-adm'); SITE.init();
+  }
+  /* 방문 통계: 루커 스튜디오 화면 (대표님 구글 계정으로 로그인했을 때만 보임) */
+  let statsEl=null;
+  function openStats(){
+    if(statsEl){statsEl.remove();statsEl=null;return}
+    const R='https://lookerstudio.google.com/reporting/7af23c4b-1fc7-408e-954f-87cbf2da55a7/page/TlJ0C';
+    statsEl=h('div',{id:'adm-stats-box'},`<div class="hd"><b>📊 방문 통계</b>
+      <a class="ab" href="${R}" target="_blank" rel="noopener">크게 보기</a>
+      <a class="ab" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">클릭 지도·영상(클래리티)</a>
+      <a class="ab" href="https://analytics.google.com/" target="_blank" rel="noopener">지금 접속자(애널리틱스)</a>
+      <span class="sp"></span><button class="ab dk" data-x>닫기</button></div>
+      <p class="tip">숫자는 보통 하루 정도 늦게 반영돼요. 화면이 안 보이면 이 브라우저에서 구글 계정(bjy6074)에 로그인하세요.</p>
+      <iframe src="https://lookerstudio.google.com/embed/reporting/7af23c4b-1fc7-408e-954f-87cbf2da55a7/page/TlJ0C" allowfullscreen></iframe>`);
+    $('[data-x]',statsEl).onclick=openStats;
+    document.body.appendChild(statsEl);
   }
   function changePin(){
     const m=h('div',{id:'adm-modal'},`<div class="box"><h4>비밀번호 바꾸기</h4><p>새 비밀번호는 [사이트 내려받기] 후 올린 파일부터 적용돼요.</p><input type="text" placeholder="새 비밀번호 (4자 이상)"><div class="err"></div><div class="row"><button class="ab" data-x>취소</button><button class="ab pri" data-ok>바꾸기</button></div></div>`);
@@ -1022,6 +1045,7 @@
   function buildHtml(){
     const doc=document.documentElement.cloneNode(true);
     $$('[data-adm],[data-rt]',doc).forEach(n=>n.remove());
+    $$('script[src]',doc).forEach(n=>{const s=n.getAttribute('src')||''; if(/clarity\.ms|google-analytics|doubleclick|googletagmanager/.test(s) && !n.hasAttribute('data-ga-main')) n.remove()});
     const b=doc.querySelector('body'); b.classList.remove('adm'); if(!b.className) b.removeAttribute('class'); b.removeAttribute('style');
     doc.querySelector('#site').innerHTML=clean(site.innerHTML);
     $$('.nav.on',doc).forEach(n=>n.classList.remove('on'));
