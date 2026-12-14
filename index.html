@@ -74,6 +74,7 @@
   .hero-text{display:flex;flex-direction:column;justify-content:center;padding:128px clamp(28px,5vw,80px) 64px max(var(--pad),calc((100vw - var(--wrap))/2))}
   .hero-kicker{font-size:18px;font-weight:600;color:var(--gold-hi);letter-spacing:-.01em}
   .hero-name{margin-top:14px;font-size:clamp(64px,8.2vw,124px);line-height:1;font-weight:800;letter-spacing:-.05em}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:pre}
   .hero-mc{display:inline-block;vertical-align:.9em;margin-right:.22em;font-size:.26em;font-weight:700;letter-spacing:0;color:var(--gold)}
   .hero-tag{margin-top:30px;font-size:clamp(21px,2vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.45}
   .hero-sub{margin-top:8px;color:var(--on-night)}
@@ -381,7 +382,7 @@
   <section class="hero" data-name="첫 화면" aria-label="MC 방주영">
     <div class="hero-text">
       <p class="hero-kicker">확실한 진행, 전문가가 필요할 때</p>
-      <h1 class="hero-name"><span class="hero-mc">MC</span>방주영</h1>
+      <h1 class="hero-name"><span class="hero-mc">MC</span><span class="vh"> </span>방주영</h1>
       <p class="hero-tag">깔끔한 목소리와 재치있는 진행</p>
       <div class="cta">
         <a class="btn btn-gold" href="profile.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>프로필, 행사 영상 보기</a>
@@ -395,7 +396,6 @@
       <img class="slide" src="img/hero.webp" alt="팬미팅 무대에서 마이크를 들고 진행하는 MC 방주영" fetchpriority="low" data-item="">
       <img class="slide" data-item="" src="img/pool.webp" alt="호텔 수영장 야간 행사 무대에서 관객과 함께하는 MC 방주영" style="object-position:4% 62%" fetchpriority="low">
       <img class="slide" data-item="" src="img/nae.webp" alt="팀빌딩 게임 뇌지컬 100을 진행하며 참가자와 하이파이브하는 MC 방주영" style="object-position:30% 55%;transform:scale(1.28);transform-origin:41% 52%" fetchpriority="low">
-      <img class="slide" data-item="" src="img/cast.webp" alt="광화문광장 CASTPARK 메인무대에서 진행하는 MC 방주영" style="object-position:50% 58%;transform:scale(1.55);transform-origin:50% 61%" fetchpriority="low">
     </div>
   </section>
 
